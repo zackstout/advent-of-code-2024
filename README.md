@@ -237,9 +237,15 @@ Also allow the operation `||`, which concatenates numbers, so that `12 || 345` i
 
 ### Problem
 
+We are given a grid with beacons, each emitting at a different frequency (represented by its letter). Each pair of beacons at the same frequency creates a pair of "antinodes" (by extending their difference vector in either direction). Some antinodes will lie off the grid.
+
 #### Part 1
 
+Count the number of unique positions occupied by some antinode.
+
 #### Part 2
+
+Do the same, but this time, antinodes extend out along the entire line determined by the pair of points.
 
 ### Sample Input
 
@@ -266,9 +272,17 @@ Also allow the operation `||`, which concatenates numbers, so that `12 || 345` i
 
 ### Problem
 
+We are given a string (a "disk map") that represents chunks of data within a space, where every other number in the string represents the size of a chunk, and the intermediate numbers represent the size of empty "breaks" between each chunk.
+
+So, `12345` represents `0..111....22222`.
+
 #### Part 1
 
+Simulate a process where the rightmost data-bit is moved to the leftmost available empty space, until a complete block is formed (with no internal empty space).
+
 #### Part 2
+
+Simulate a process where the rightmost data CHUNK is moved to the leftmost available empty space, until nothing can be moved.
 
 ### Sample Input
 
@@ -284,9 +298,15 @@ Also allow the operation `||`, which concatenates numbers, so that `12 || 345` i
 
 ### Problem
 
+We are given a grid that represents a topographic map of a hiking region. Valid hiking trails start at 1, end at 9, and increase by 1 each step, and can only move up/down/left/right.
+
 #### Part 1
 
+Determine the accumulated score of each trailhead, where score is determined by number of reachable "9" nodes.
+
 #### Part 2
+
+Determine the accumulated rating of each trailhead, where rating is determined by total number of trails that begin there.
 
 ### Sample Input
 
@@ -304,6 +324,8 @@ Also allow the operation `||`, which concatenates numbers, so that `12 || 345` i
 ## Day 11
 
 ### Problem
+
+Simulate (or otherwise shortcut) an arcane process involving "stones" -- lists of numbers that transform into ever larger lists of numbers.
 
 #### Part 1
 
@@ -323,9 +345,15 @@ Also allow the operation `||`, which concatenates numbers, so that `12 || 345` i
 
 ### Problem
 
+We are given a "garden map" which shows different regions occupied by different types of plants.
+
 #### Part 1
 
+Compute the area and perimeter of each region.
+
 #### Part 2
+
+Also compute the number of total sides needed for each region (not just its naive perimeter).
 
 ### Sample Input
 
@@ -344,9 +372,15 @@ EEEC
 
 ### Problem
 
+Given a list of prize machines, each of which consists of two buttons you can press, and the goal, determine how many are such that you can reach the goal by some combination of button presses.
+
 #### Part 1
 
+What is the minimum number of button presses required to win all winnable prizes?
+
 #### Part 2
+
+The prize goal positions are shifted `10000000000000` outward in each of the x and y directions.
 
 ### Sample Input
 
@@ -369,9 +403,15 @@ Prize: X=12748, Y=12176
 
 ### Problem
 
+We are given a list of positions and velocities of various "robots".
+
 #### Part 1
 
+Determine how many robots are in each quadrant of the grid (of size 101x103) after 100 steps.
+
 #### Part 2
+
+Determine how many steps are required before the robots arrange themselves into the shape of a Christmas tree (!!).
 
 ### Sample Input
 
@@ -392,9 +432,15 @@ p=0,0 v=1,3
 
 ### Problem
 
+We are given a grid representing a robot ("@"), walls ("#"), and boxes ("O"). We are also given a sequence of up/down/left/right moves. The robot will make each move if possible; it will push boxes as it goes, and if it or a box would hit a wall, it doesn't move.
+
 #### Part 1
 
+Determine the positions of all the boxes after the robot completes its move sequence.
+
 #### Part 2
+
+Do the same as above, but this time, everything in the map except the robot is twice as wide. (So now, a box can push two boxes, in a triangle formation.)
 
 ### Sample Input
 
@@ -421,9 +467,15 @@ p=0,0 v=1,3
 
 ### Problem
 
+We are given a grid with a start position ("S"), an end position ("E"), and a series of walls ("#") and empty halls ("."). Moving a step costs 1, but turning costs 1000. 
+
 #### Part 1
 
+Find the path from start to end with least cost.
+
 #### Part 2
+
+Determine how many tiles belong to at least one best path through the grid.
 
 ### Sample Input
 
@@ -453,6 +505,8 @@ p=0,0 v=1,3
 
 ### Problem
 
+Op-code madness
+
 #### Part 1
 
 #### Part 2
@@ -475,9 +529,15 @@ Program: 0,1,5,4,3,0
 
 ### Problem
 
+We are given a list of positions that will become "corrupted", in the order that they will do so. Corrupted positions become obstacles in a grid.
+
 #### Part 1
 
+After 1024 steps of corruption, what is the length of the shortest path through the maze?
+
 #### Part 2
+
+Determine which is the first instance of corruption that will cause the endpoint to be unreachable from the start.
 
 ### Sample Input
 
@@ -499,9 +559,15 @@ Program: 0,1,5,4,3,0
 
 ### Problem
 
+We are given a list of available patterns, and a list of target strings. (And this problem has an onsen theme!)
+
 #### Part 1
 
+Determine how many of the target strings are creatable using some combination of the pattern strings.
+
 #### Part 2
+
+Add up the accumulated number of ways you can make each target string.
 
 ### Sample Input
 
@@ -523,9 +589,15 @@ rrbgbr
 
 ### Problem
 
+We are given a grid with a start ("S"), an end ("E"), walls ("#") and empty hallways ("."). We are allowed to "cheat" once, by passing through a wall.
+
 #### Part 1
 
+Determine how many "cheats" would result in saving at least 100 steps.
+
 #### Part 2
+
+Same as before, but this time, we're allowed to "cheat" with a single sequence of steps up to 20 long.
 
 ### Sample Input
 
