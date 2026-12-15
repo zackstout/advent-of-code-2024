@@ -2,6 +2,18 @@
 # yarn lockfile v1
 
 
+"@datastructures-js/heap@^4.3.7":
+  version "4.3.7"
+  resolved "https://registry.yarnpkg.com/@datastructures-js/heap/-/heap-4.3.7.tgz#76f9b345f7197bbe2799d8b8c2f848e472b1bf06"
+  integrity sha512-Dx4un7Uj0dVxkfoq4RkpzsY2OrvNJgQYZ3n3UlGdl88RxxdHd7oTi21/l3zoxUUe0sXFuNUrfmWqlHzqnoN6Ug==
+
+"@datastructures-js/priority-queue@^6.4.0":
+  version "6.4.0"
+  resolved "https://registry.yarnpkg.com/@datastructures-js/priority-queue/-/priority-queue-6.4.0.tgz#bff9d65d81f45a35b36e40c578f3fbddae6495fc"
+  integrity sha512-m07hIOpbPC4kE5SPtOwVcS6Sm3xhvhXiQy1qmATavYljeBqokvpWbBq+Tf3GtRLbiLJCOx1S7inWjrFihueu6A==
+  dependencies:
+    "@datastructures-js/heap" "^4.3.7"
+
 clipboardy@^4.0.0:
   version "4.0.0"
   resolved "https://registry.yarnpkg.com/clipboardy/-/clipboardy-4.0.0.tgz#e73ced93a76d19dd379ebf1f297565426dffdca1"

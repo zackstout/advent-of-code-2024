@@ -4,7 +4,7 @@
 
 All of my solutions (and written reflections below) are hand-crafted, without the use of AI-generative tools. However, I do sometimes use these tools to help me understand unfamiliar algorithms.
 
-Here are my solutions from previous years:
+Here are my solutions from other years:
 
 - [2026](https://github.com/zackstout/advent-of-code-2026)
 - [2025](https://github.com/zackstout/aoc-2025)
@@ -136,6 +136,8 @@ MXMXAXMASX
 
 ### Approach
 
+Pretty straightforward to count the required patterns.
+
 ---
 
 ## Day 5
@@ -168,6 +170,10 @@ Do the same after properly ordering all lists that were not in the right order.
 ```
 
 ### Approach
+
+For Part 1, it's simple to check each list against each rule and diqualify the invalid ones.
+
+For Part 2, we use topological sorting to ensure that the list is in proper order.
 
 ---
 
@@ -202,6 +208,8 @@ How many spaces are such that placing an obstruction there would cause the guard
 
 ### Approach
 
+Both are pretty straightforward simulation problems. For Part 2, we keep track of every position+direction combo that has been visited, so we know when a loop is formed.
+
 ---
 
 ## Day 7
@@ -230,6 +238,10 @@ Also allow the operation `||`, which concatenates numbers, so that `12 || 345` i
 ```
 
 ### Approach
+
+We use binary (and ternary) numbers to represent all possible combinations of operators, and iterate through them to test each one.
+
+(For instance, if there are four numbers to be operated on, there will be three operations to fill in, and so 2^3 possible ways of doing so with 2 operations, and 3^3 with 3 operations.)
 
 ---
 
@@ -266,6 +278,8 @@ Do the same, but this time, antinodes extend out along the entire line determine
 
 ### Approach
 
+Pretty straightforward to generate all of the antinodes (from each pair of alike beacon) and count those that land within the grid.
+
 ---
 
 ## Day 9
@@ -292,6 +306,8 @@ Simulate a process where the rightmost data CHUNK is moved to the leftmost avail
 
 ### Approach
 
+A pretty thorny simulation problem.
+
 ---
 
 ## Day 10
@@ -302,11 +318,11 @@ We are given a grid that represents a topographic map of a hiking region. Valid 
 
 #### Part 1
 
-Determine the accumulated score of each trailhead, where score is determined by number of reachable "9" nodes.
+Determine the accumulated score of each trailhead, where *score* is determined by number of reachable "9" nodes.
 
 #### Part 2
 
-Determine the accumulated rating of each trailhead, where rating is determined by total number of trails that begin there.
+Determine the accumulated rating of each trailhead, where *rating* is determined by total number of trails that begin there.
 
 ### Sample Input
 
@@ -318,6 +334,12 @@ Determine the accumulated rating of each trailhead, where rating is determined b
 ```
 
 ### Approach
+
+We BFS out from every starting `0`, and keep track of how many `9`s we can reach.
+
+In Part 1, we use a `Set` based on the position of the `9` (so as to ignore duplicates).
+
+In Part 2, we increment a counter for every `9` we reach, no matter if it's at an already-reached position.
 
 ---
 
@@ -338,6 +360,10 @@ Simulate (or otherwise shortcut) an arcane process involving "stones" -- lists o
 ```
 
 ### Approach
+
+For Part 1, straightforward simulation works fine.
+
+For Part 2, we exploit the fact that the order of the list is irrelevant, and we can operate purely on frequency counts.
 
 ---
 
@@ -365,6 +391,10 @@ EEEC
 ```
 
 ### Approach
+
+We use DFS to split the grid into regions and compute their areas. Then we compare each node in each region with its surrounding nodes to count the perimeter.
+
+For the Part 2 *perimeter*, we count the number of corners present in the region.
 
 ---
 
@@ -397,6 +427,8 @@ Prize: X=12748, Y=12176
 
 ### Approach
 
+We exploit Cramer's rule to solve each system of linear equations quickly.
+
 ---
 
 ## Day 14
@@ -425,6 +457,10 @@ p=0,0 v=1,3
 ```
 
 ### Approach
+
+Pretty straightforward simulation.
+
+For Part 2, the trick we relied on was checking when a sufficient number of particles had aligned themselves on shared vertical or horizontal lines.
 
 ---
 
@@ -467,7 +503,7 @@ Do the same as above, but this time, everything in the map except the robot is t
 
 ### Problem
 
-We are given a grid with a start position ("S"), an end position ("E"), and a series of walls ("#") and empty halls ("."). Moving a step costs 1, but turning costs 1000. 
+We are given a grid with a start position ("S"), an end position ("E"), and a series of walls ("#") and empty halls ("."). Moving a step costs 1, but turning costs 1000.
 
 #### Part 1
 
@@ -499,17 +535,23 @@ Determine how many tiles belong to at least one best path through the grid.
 
 ### Approach
 
+Used Dijkstra's, probably not in the most efficient way. Good candidate to revisit. (Yes, we did, it was satisfying; see `16/solution_better.js`).
+
 ---
 
 ## Day 17
 
 ### Problem
 
-Op-code madness
+We are given instructions for an interpreter that should have three registers and respect eight possible operations. It will receive a "program" (list of operations and operands) that we must evaluate to find its output.
 
 #### Part 1
 
+Find the program's output.
+
 #### Part 2
+
+Find the smallest value that register A can be initiailized to such that the program outputs an exact copy of itself (!!).
 
 ### Sample Input
 
@@ -553,6 +595,10 @@ Determine which is the first instance of corruption that will cause the endpoint
 
 ### Approach
 
+Part 1 is straightforward BFS (after populating the obstacles).
+
+Part 2 is basically enclosing Part 1 in a `while` loop.
+
 ---
 
 ## Day 19
@@ -582,6 +628,8 @@ rrbgbr
 ```
 
 ### Approach
+
+Some unholy combination of recursion and dynamic programming.
 
 ---
 
@@ -620,6 +668,10 @@ Same as before, but this time, we're allowed to "cheat" with a single sequence o
 ```
 
 ### Approach
+
+For Part 1, we start by flood filling from the end node, to determine the initial cost of each node (how far it is from the end). Then we can let each node "hop" once in each direction, and compare its cost to the new cost it would have if it took that path instead.
+
+For Part 2 we use basically the same approach, but we iterate over all nodes reachable within 20 steps, instead of just the 4 "hops" considered in part 1.
 
 ---
 
@@ -671,9 +723,15 @@ Same as before, but this time, we're allowed to "cheat" with a single sequence o
 
 ### Problem
 
+We are given a list of connections between nodes.
+
 #### Part 1
 
+Determine how many of the sets of three inter-connected nodes (all connected to each other) contain a node starting with 't'.
+
 #### Part 2
+
+Determine the largest set of nodes that are all connected to each other.
 
 ### Sample Input
 
@@ -687,6 +745,10 @@ yn-aq
 ```
 
 ### Approach
+
+For Part 1 we brute force it.
+
+For Part 2 we use Bron-Kerbosch to find all maximal cliques.
 
 ---
 
@@ -722,9 +784,15 @@ x02 OR y02 -> z02
 
 ### Problem
 
+We are given a list of "locks" and "keys" represented as grids of "#" and ".".
+
 #### Part 1
 
+Determine how many pairs of locks and keys are such that none of their columns overlap if they were placed one atop the other.
+
 #### Part 2
+
+Submit all the stars, baby! ⭐
 
 ### Sample Input
 

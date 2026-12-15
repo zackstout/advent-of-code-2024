@@ -1,7 +1,7 @@
 {
-    "type": "module",
-    "dependencies": {
-      "clipboardy": "^4.0.0"
-    }
+  "type": "module",
+  "dependencies": {
+    "@datastructures-js/priority-queue": "^6.4.0",
+    "clipboardy": "^4.0.0"
   }
-  
+}
